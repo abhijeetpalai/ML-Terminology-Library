@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex flex-wrap justify-content-between gap-2 align-items-start mb-3">
+  <div>
+    <h3 class="mb-1">{{ item.title }}</h3>
+    <div class="text-muted small">Created: {{ item.created_at }} • Type: <b>{{ item.kind }}</b></div>
+    {% if item.tags_list %}
+      <div class="d-flex flex-wrap gap-1 mt-2">
+        {% for t in item.tags_list %}
+          <a class="badge bg-light text-dark border" href="{{ url_for('index', tag=t) }}">#{{ t }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Back</a>
+    {% if download_url %}
+      <a class="btn btn-outline-primary" href="{{ download_url }}">Download</a>
+    {% endif %}
+    <form method="post" action="{{ url_for('delete_item', item_id=item.id) }}"
+          onsubmit="return confirm('Delete this item?');">
+      <button class="btn btn-outline-danger" type="submit">Delete</button>
+    </form>
+  </div>
+</div>
+
+{% if item.description %}
+  <div class="mb-3">
+    <div class="fw-semibold">Description</div>
+    <div class="text-muted">{{ item.description }}</div>
+  </div>
+{% endif %}
+
+{% if item.article_text %}
+  <div class="card shadow-sm mb-3">
+    <div class="card-body">
+      <div class="fw-semibold mb-2">Article Text</div>
+      <pre class="article-box">{{ item.article_text }}</pre>
+    </div>
+  </div>
+{% endif %}
+
+{% if item.rel_path %}
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <div class="fw-semibold mb-2">File Preview</div>
+
+      {% if item.kind == "image" %}
+        <img class="img-fluid rounded border" src="{{ file_url }}" alt="uploaded image" />
+
+      {% elif item.kind == "pdf" %}
+        <div class="ratio ratio-16x9">
+          <iframe src="{{ file_url }}" title="PDF preview"></iframe>
+        </div>
+
+      {% else %}
+        <div class="alert alert-secondary mb-0">
+          Preview not available for this file type.
+          {% if download_url %}
+            <a href="{{ download_url }}" class="ms-2">Download</a>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <div class="small text-muted mt-2">
+        Original name: {{ item.original_name }}
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{% endblock %}

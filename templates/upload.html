@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-3">Upload ML Terminology Content</h3>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <form method="post" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label class="form-label">Title *</label>
+            <input class="form-control" name="title" placeholder="e.g., KNN, Regularization, Bias-Variance..." required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" name="description" rows="2" placeholder="Short summary..."></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Tags (comma separated)</label>
+            <input class="form-control" name="tags" placeholder="e.g., classification, knn, distance-metric">
+          </div>
+
+          <hr>
+
+          <div class="mb-3">
+            <label class="form-label">Upload File (PDF / Image / txt / md / doc / docx)</label>
+            <input class="form-control" type="file" name="file">
+            <div class="form-text">You can upload a file OR paste article text below (or both).</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Or Paste Article Text</label>
+            <textarea class="form-control" name="article_text" rows="7" placeholder="Write your ML terminology notes here..."></textarea>
+          </div>
+
+          <button class="btn btn-primary">Upload</button>
+          <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Cancel</a>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6>Tips</h6>
+        <ul class="small text-muted mb-0">
+          <li>Use clear titles: “PCA explained”, “SVM kernels”.</li>
+          <li>Add tags like: <b>classification</b>, <b>regression</b>, <b>deep-learning</b>.</li>
+          <li>PDFs can be previewed in-browser.</li>
+          <li>Images show directly in the item page.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
